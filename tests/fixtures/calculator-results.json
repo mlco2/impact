@@ -1,0 +1,99 @@
+[
+  {
+    "input": {
+      "gpu": "fixture GPU",
+      "provider": "gcp",
+      "region": "current",
+      "hours": 100,
+      "customImpact": null,
+      "customOffset": null
+    },
+    "output": {
+      "#template-text-offset:show": true,
+      "#template-provider:text": "Google Cloud Platform",
+      "#template-region:text": " in region current",
+      "#template-region-efficiency:text": 0.57,
+      "#template-hours:text": 100,
+      "#template-gpu:text": "fixture GPU",
+      "#template-gpu-power:text": 250,
+      "#template-emissions:text": 14.25,
+      "#template-percentage-offset:text": 100,
+      "#emitted-value:text": 14.25,
+      "#comparison-result-driven:html": 57.6,
+      "#comparison-result-coal:html": 7.14,
+      "#comparison-result-forest:html": 0.24,
+      "#comparison-result-co2:text": 14.25,
+      "#offset-value:text": 14.25,
+      "#details-counts:html": "\n  250W x 100h = <strong>25 kWh</strong> x 0.57\n  kg  eq. CO<sub>2</sub>/kWh = <strong>14.25 kg eq. CO<sub>2</sub></strong>\n  ",
+      "#compute-carbon-offset-title:html": "Carbon Already Offset by Provider",
+      "#details-min-selected:hide": true,
+      "#details-alternative:html": "\n        Had this model been run in Google Cloud Platform's <strong>Clean region</strong> region,\n        the carbon emitted would have been of <strong>0.25</strong> kg eq. CO<sub>2</sub>\n        ",
+      "#details-alternative:show": true
+    }
+  },
+  {
+    "input": {
+      "gpu": "fixture GPU",
+      "provider": "custom",
+      "region": null,
+      "hours": 1.5,
+      "customImpact": 0.432123,
+      "customOffset": 23.456
+    },
+    "output": {
+      "#template-text-offset:hide": true,
+      "#template-provider:text": "a private infrastructure",
+      "#template-region:text": "",
+      "#template-region-efficiency:text": 0.432123,
+      "#template-hours:text": 1.5,
+      "#template-gpu:text": "fixture GPU",
+      "#template-gpu-power:text": 250,
+      "#template-emissions:text": 0.16,
+      "#template-percentage-offset:text": 23.46,
+      "#emitted-value:text": 0.16,
+      "#comparison-result-driven:html": 0.65,
+      "#comparison-result-coal:html": 0.08,
+      "#comparison-result-forest:html": "2.66 <small>x</small>10<sup>-3</sup>",
+      "#comparison-result-co2:text": 0.16,
+      "#offset-value:text": 0.04,
+      "#details-counts:html": "\n  250W x 1.5h = <strong>0.38 kWh</strong> x 0.432123\n  kg  eq. CO<sub>2</sub>/kWh = <strong>0.16 kg eq. CO<sub>2</sub></strong>\n  ",
+      "#details-min-region:html": "",
+      "#details-alternative:html": "",
+      "#details-alternative-content:show": true,
+      "#details-min-selected:show": true,
+      "#compute-carbon-offset-title:html": "Carbon offset"
+    }
+  },
+  {
+    "input": {
+      "gpu": "fixture GPU",
+      "provider": "gcp",
+      "region": "clean",
+      "hours": 0.5,
+      "customImpact": null,
+      "customOffset": null
+    },
+    "output": {
+      "#template-text-offset:hide": true,
+      "#template-provider:text": "a private infrastructure",
+      "#template-region:text": " in region clean",
+      "#template-region-efficiency:text": 0.01,
+      "#template-hours:text": 0.5,
+      "#template-gpu:text": "fixture GPU",
+      "#template-gpu-power:text": 250,
+      "#template-emissions:text": 0,
+      "#template-percentage-offset:text": 100,
+      "#emitted-value:text": 0,
+      "#comparison-result-driven:html": 0,
+      "#comparison-result-coal:html": 0,
+      "#comparison-result-forest:html": 0,
+      "#comparison-result-co2:text": 0,
+      "#offset-value:text": 0,
+      "#details-counts:html": "\n  250W x 0.5h = <strong>0.13 kWh</strong> x 0.01\n  kg  eq. CO<sub>2</sub>/kWh = <strong>0 kg eq. CO<sub>2</sub></strong>\n  ",
+      "#compute-carbon-offset-title:html": "Carbon Already Offset by Provider",
+      "#details-min-selected:show": true,
+      "#details-alternative:hide": true,
+      "#details-min-region:html": "\n        You have selected undefined's cleanest region!\n        "
+    }
+  }
+]

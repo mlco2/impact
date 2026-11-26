@@ -1,0 +1,34 @@
+/* Text and CSS bars keep the feature small and accessible without a chart library. */
+#comparison-area { margin: 2rem 0; text-align: left; color: #20252b; }
+#comparison-loading { background: #fff; padding: 1rem; }
+.comparison-block { background: #fff; border-radius: .5rem; padding: 1.5rem; margin-bottom: 1rem; }
+.comparison-block h3 { font-size: 1.35rem; margin-bottom: 1rem; }
+.comparison-insight { font-size: 1.1rem; font-weight: 600; }
+.comparison-note { color: #545c64; font-size: .85rem; margin: .65rem 0 0; line-height: 1.5; }
+.comparison-equivalences, .comparison-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.comparison-equivalences { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.comparison-equivalence { display: flex; flex-direction: column; gap: .35rem; padding: 1rem; border: 1px solid #d0d4d8; }
+.comparison-equivalence i { font-size: 1.5rem; }
+.comparison-block a { color: #2455a4; text-decoration: underline; }
+.comparison-bars { list-style: none; padding: 0; margin: 0; }
+.comparison-bar { position: relative; margin-bottom: .5rem; }
+.comparison-bar-control { display: grid; grid-template-columns: minmax(9rem, 1fr) 2fr; gap: .3rem .75rem; align-items: center; width: 100%; border: 1px solid #d0d4d8; background: #fff; color: inherit; padding: .65rem; text-align: left; border-radius: .25rem; cursor: help; }
+.comparison-bar-name { overflow-wrap: anywhere; font-weight: 600; }
+.comparison-bar-track { display: block; width: 100%; height: 1.35rem; background: #eef0f2; }
+.comparison-bar-fill { display: block; height: 100%; background: #727a84; }
+.comparison-bar-user .comparison-bar-fill { background: #2455a4; }
+.comparison-bar-best .comparison-bar-fill { background: repeating-linear-gradient(135deg, #18735d, #18735d 5px, #fff 5px, #fff 7px); }
+.comparison-bar-value { font-size: .85rem; }
+.comparison-bar-badge { font-size: .8rem; font-weight: 600; }
+.comparison-bar-control:focus-visible, .comparison-block a:focus-visible { outline: 3px solid #2455a4; outline-offset: 3px; }
+.comparison-tooltip { display: none; position: absolute; top: 100%; left: 0; right: 0; z-index: 5; background: #20252b; color: #fff; padding: .7rem; border-radius: .25rem; font-size: .85rem; pointer-events: none; }
+.comparison-bar:hover .comparison-tooltip, .comparison-bar:focus-within .comparison-tooltip, .comparison-bar.tooltip-open .comparison-tooltip { display: block; }
+.comparison-recommendation { padding: 1rem; border: 1px solid #d0d4d8; overflow-wrap: anywhere; }
+.comparison-recommendation h4 { font-size: 1rem; }
+.comparison-recommendation p { margin: .6rem 0 0; font-size: .9rem; }
+@media (max-width: 600px) {
+  .comparison-block { padding: 1rem; }
+  .comparison-cards { grid-template-columns: 1fr; }
+  .comparison-bar-control { grid-template-columns: minmax(0, 1fr); }
+  .comparison-equivalence { padding: .6rem; }
+}

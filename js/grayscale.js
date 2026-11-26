@@ -235,14 +235,18 @@ const fillLatexTemplate = (
 const setDetails = (values) => {
   // console.log({ values });
   const { gpu, hours, provider, region, customImpact, customOffset } = values;
-  const energy = twoDigits((state.gpus[gpu].watt * hours) / 1000); // kWh
+  // Custom intensities historically bypassed intensity rounding.
   const impact = Number.isFinite(customImpact)
     ? customImpact
     : twoDigits(state.providers[provider][region].impact / 1000); // kg/kwH
-  const co2 = twoDigits(energy * impact);
-  const offset = Number.isFinite(customOffset)
-    ? twoDigits((co2 * customOffset) / 100)
-    : twoDigits((co2 * state.providers[provider][region].offsetRatio) / 100);
+  const result = ImpactEmissions.calculateEmissions(
+    state.gpus[gpu].watt, hours, impact,
+    Number.isFinite(customOffset) ? customOffset : state.providers[provider][region].offsetRatio,
+    true
+  );
+  const energy = result.energy;
+  const co2 = result.gross;
+  const offset = result.offset;
   const offsetPercents = Number.isFinite(customOffset)
     ? twoDigits(customOffset)
     : twoDigits(state.providers[provider][region].offsetRatio);

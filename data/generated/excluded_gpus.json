@@ -1,0 +1,345 @@
+{
+  "schema_version": 1,
+  "records": [
+    {
+      "name": "H100 SXM",
+      "line": 2,
+      "reasons": [
+        "TFLOPS32 exceeds sanity limit of 200"
+      ],
+      "raw": {
+        "name": "H100 SXM",
+        "type": "gpu",
+        "tdp_watts": "700",
+        "TFLOPS32": "989",
+        "TFLOPS16": "1979",
+        "GFLOPS32/W": "",
+        "GFLOPS16/W": "",
+        "memory": "80",
+        "source": "https://resources.nvidia.com/en-us-tensor-core/nvidia-tensor-core-gpu-datasheet"
+      }
+    },
+    {
+      "name": "H100 NVL",
+      "line": 3,
+      "reasons": [
+        "TFLOPS32 exceeds sanity limit of 200"
+      ],
+      "raw": {
+        "name": "H100 NVL",
+        "type": "gpu",
+        "tdp_watts": "400",
+        "TFLOPS32": "835",
+        "TFLOPS16": "1671",
+        "GFLOPS32/W": "",
+        "GFLOPS16/W": "",
+        "memory": "94",
+        "source": "https://resources.nvidia.com/en-us-tensor-core/nvidia-tensor-core-gpu-datasheet"
+      }
+    },
+    {
+      "name": "A100 PCIe 40/80GB",
+      "line": 4,
+      "reasons": [
+        "Missing or invalid TFLOPS32"
+      ],
+      "raw": {
+        "name": "A100 PCIe 40/80GB",
+        "type": "gpu",
+        "tdp_watts": "250",
+        "TFLOPS32": "",
+        "TFLOPS16": "312",
+        "GFLOPS32/W": "",
+        "GFLOPS16/W": "",
+        "memory": "40",
+        "source": "https://www.nvidia.com/content/dam/en-zz/Solutions/Data-Center/a100/pdf/nvidia-a100-datasheet-us-nvidia-1758950-r4-web.pdf"
+      }
+    },
+    {
+      "name": "A100 SXM4 80 GB",
+      "line": 5,
+      "reasons": [
+        "Missing or invalid TFLOPS32"
+      ],
+      "raw": {
+        "name": "A100 SXM4 80 GB",
+        "type": "gpu",
+        "tdp_watts": "400",
+        "TFLOPS32": "",
+        "TFLOPS16": "312",
+        "GFLOPS32/W": "",
+        "GFLOPS16/W": "",
+        "memory": "80",
+        "source": "https://www.nvidia.com/content/dam/en-zz/Solutions/Data-Center/a100/pdf/nvidia-a100-datasheet-us-nvidia-1758950-r4-web.pdf"
+      }
+    },
+    {
+      "name": "A10G",
+      "line": 6,
+      "reasons": [
+        "Missing or invalid memory; task fit cannot be checked",
+        "Missing source (possibly a malformed CSV row)"
+      ],
+      "raw": {
+        "name": "A10G",
+        "type": "gpu",
+        "tdp_watts": "150",
+        "TFLOPS32": "31.52",
+        "TFLOPS16": "",
+        "GFLOPS32/W": "",
+        "GFLOPS16/W": "24",
+        "memory": "https://www.techpowerup.com/gpu-specs/a10g.c3798",
+        "source": ""
+      }
+    },
+    {
+      "name": "AGX Xavier",
+      "line": 7,
+      "reasons": [
+        "Missing or invalid memory; task fit cannot be checked"
+      ],
+      "raw": {
+        "name": "AGX Xavier",
+        "type": "gpu",
+        "tdp_watts": "30",
+        "TFLOPS32": "16",
+        "TFLOPS16": "32",
+        "GFLOPS32/W": "533.33",
+        "GFLOPS16/W": "1066.67",
+        "memory": "",
+        "source": "https://elinux.org/Jetson_AGX_Xavier"
+      }
+    },
+    {
+      "name": "GTX 750",
+      "line": 12,
+      "reasons": [
+        "TFLOPS32 exceeds sanity limit of 200"
+      ],
+      "raw": {
+        "name": "GTX 750",
+        "type": "gpu",
+        "tdp_watts": "250",
+        "TFLOPS32": "1111",
+        "TFLOPS16": "NaN",
+        "GFLOPS32/W": "444.4",
+        "GFLOPS16/W": "Nan",
+        "memory": "24",
+        "source": "https://www.techpowerup.com/gpu-specs/geforce-gtx-750.c1986"
+      }
+    },
+    {
+      "name": "Tesla P40",
+      "line": 24,
+      "reasons": [
+        "Missing or invalid TFLOPS32"
+      ],
+      "raw": {
+        "name": "Tesla P40",
+        "type": "gpu",
+        "tdp_watts": "250",
+        "TFLOPS32": "",
+        "TFLOPS16": "",
+        "GFLOPS32/W": "",
+        "GFLOPS16/W": "",
+        "memory": "24",
+        "source": "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/documents/nvidia-p40-datasheet.pdf"
+      }
+    },
+    {
+      "name": "TPUv2 Chip",
+      "line": 32,
+      "reasons": [
+        "Only GPUs are compared in v1 (CPUs and TPUs excluded)"
+      ],
+      "raw": {
+        "name": "TPUv2 Chip",
+        "type": "tpu",
+        "tdp_watts": "221",
+        "TFLOPS32": "22",
+        "TFLOPS16": "45",
+        "GFLOPS32/W": "100",
+        "GFLOPS16/W": "204",
+        "memory": "64",
+        "source": "average consumption - not TDP - from https://arxiv.org/pdf/2104.10350.pdf (Patterson et. al)"
+      }
+    },
+    {
+      "name": "TPUv3 Chip",
+      "line": 33,
+      "reasons": [
+        "Only GPUs are compared in v1 (CPUs and TPUs excluded)"
+      ],
+      "raw": {
+        "name": "TPUv3 Chip",
+        "type": "tpu",
+        "tdp_watts": "283",
+        "TFLOPS32": "45",
+        "TFLOPS16": "90",
+        "GFLOPS32/W": "160",
+        "GFLOPS16/W": "320",
+        "memory": "128",
+        "source": "average consumption - not TDP - from https://arxiv.org/pdf/2104.10350.pdf (Patterson et. al)"
+      }
+    },
+    {
+      "name": "Intel Xeon E5-2699",
+      "line": 40,
+      "reasons": [
+        "Only GPUs are compared in v1 (CPUs and TPUs excluded)",
+        "Missing or invalid memory; task fit cannot be checked"
+      ],
+      "raw": {
+        "name": "Intel Xeon E5-2699",
+        "type": "cpu",
+        "tdp_watts": "145",
+        "TFLOPS32": "0.7",
+        "TFLOPS16": "0.7",
+        "GFLOPS32/W": "4.83",
+        "GFLOPS16/W": "4.83",
+        "memory": "",
+        "source": "https://ark.intel.com/content/www/us/en/ark/products/81061/intel-xeon-processor-e5-2699-v3-45m-cache-2-30-ghz.html"
+      }
+    },
+    {
+      "name": "Intel Xeon E5-2630v4",
+      "line": 41,
+      "reasons": [
+        "Only GPUs are compared in v1 (CPUs and TPUs excluded)",
+        "Missing or invalid TFLOPS32",
+        "Missing or invalid memory; task fit cannot be checked"
+      ],
+      "raw": {
+        "name": "Intel Xeon E5-2630v4",
+        "type": "cpu",
+        "tdp_watts": "85",
+        "TFLOPS32": "NaN",
+        "TFLOPS16": "NaN",
+        "GFLOPS32/W": "NaN",
+        "GFLOPS16/W": "NaN",
+        "memory": "NaN",
+        "source": "https://ark.intel.com/content/www/es/es/ark/products/92981/intel-xeon-processor-e52630-v4-25m-cache-2-20-ghz.html"
+      }
+    },
+    {
+      "name": "Intel Xeon E5-2650",
+      "line": 42,
+      "reasons": [
+        "Only GPUs are compared in v1 (CPUs and TPUs excluded)",
+        "Missing or invalid TFLOPS32",
+        "Missing or invalid memory; task fit cannot be checked"
+      ],
+      "raw": {
+        "name": "Intel Xeon E5-2650",
+        "type": "cpu",
+        "tdp_watts": "105",
+        "TFLOPS32": "NaN",
+        "TFLOPS16": "NaN",
+        "GFLOPS32/W": "NaN",
+        "GFLOPS16/W": "NaN",
+        "memory": "NaN",
+        "source": "https://ark.intel.com/content/www/us/en/ark/products/91767/intel-xeon-processor-e52650-v4-30m-cache-2-20-ghz.html"
+      }
+    },
+    {
+      "name": "Intel Xeon Gold 5220",
+      "line": 43,
+      "reasons": [
+        "Only GPUs are compared in v1 (CPUs and TPUs excluded)",
+        "Missing or invalid TFLOPS32",
+        "Missing or invalid memory; task fit cannot be checked"
+      ],
+      "raw": {
+        "name": "Intel Xeon Gold 5220",
+        "type": "cpu",
+        "tdp_watts": "125",
+        "TFLOPS32": "NaN",
+        "TFLOPS16": "NaN",
+        "GFLOPS32/W": "NaN",
+        "GFLOPS16/W": "NaN",
+        "memory": "NaN",
+        "source": "https://ark.intel.com/content/www/us/en/ark/products/193388/intel-xeon-gold-5220-processor-24-75m-cache-2-20-ghz.html"
+      }
+    },
+    {
+      "name": "Intel Xeon Gold 6148",
+      "line": 44,
+      "reasons": [
+        "Only GPUs are compared in v1 (CPUs and TPUs excluded)",
+        "Missing or invalid TFLOPS32",
+        "Missing or invalid memory; task fit cannot be checked"
+      ],
+      "raw": {
+        "name": "Intel Xeon Gold 6148",
+        "type": "cpu",
+        "tdp_watts": "150",
+        "TFLOPS32": "NaN",
+        "TFLOPS16": "NaN",
+        "GFLOPS32/W": "NaN",
+        "GFLOPS16/W": "NaN",
+        "memory": "NaN",
+        "source": "https://ark.intel.com/content/www/us/en/ark/products/120489/intel-xeon-gold-6148-processor-27-5m-cache-2-40-ghz.html"
+      }
+    },
+    {
+      "name": "AMD EPYC 7763",
+      "line": 47,
+      "reasons": [
+        "Only GPUs are compared in v1 (CPUs and TPUs excluded)",
+        "Missing or invalid TFLOPS32",
+        "Missing or invalid memory; task fit cannot be checked"
+      ],
+      "raw": {
+        "name": "AMD EPYC 7763",
+        "type": "cpu",
+        "tdp_watts": "280",
+        "TFLOPS32": "NaN",
+        "TFLOPS16": "NaN",
+        "GFLOPS32/W": "NaN",
+        "GFLOPS16/W": "NaN",
+        "memory": "NaN",
+        "source": "https://www.amd.com/de/products/cpu/amd-epyc-7763"
+      }
+    },
+    {
+      "name": "AMD EPYC 7282",
+      "line": 48,
+      "reasons": [
+        "Only GPUs are compared in v1 (CPUs and TPUs excluded)",
+        "Missing or invalid TFLOPS32",
+        "Missing or invalid memory; task fit cannot be checked"
+      ],
+      "raw": {
+        "name": "AMD EPYC 7282",
+        "type": "cpu",
+        "tdp_watts": "120",
+        "TFLOPS32": "NaN",
+        "TFLOPS16": "NaN",
+        "GFLOPS32/W": "NaN",
+        "GFLOPS16/W": "NaN",
+        "memory": "NaN",
+        "source": "https://www.amd.com/en/support/downloads/drivers.html/processors/epyc/epyc-7002-series/amd-epyc-7282.html"
+      }
+    },
+    {
+      "name": "AMD EPYC 7702",
+      "line": 49,
+      "reasons": [
+        "Only GPUs are compared in v1 (CPUs and TPUs excluded)",
+        "Missing or invalid TFLOPS32",
+        "Missing or invalid memory; task fit cannot be checked"
+      ],
+      "raw": {
+        "name": "AMD EPYC 7702",
+        "type": "cpu",
+        "tdp_watts": "200",
+        "TFLOPS32": "NaN",
+        "TFLOPS16": "NaN",
+        "GFLOPS32/W": "NaN",
+        "GFLOPS16/W": "NaN",
+        "memory": "NaN",
+        "source": "https://www.amd.com/en/support/downloads/drivers.html/processors/epyc/epyc-7002-series/amd-epyc-7702.html"
+      }
+    }
+  ]
+}

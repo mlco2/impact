@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "verified_on": "2026-11-26",
+  "note": "Illustrative US averages, with different system boundaries; not lifecycle comparisons.",
+  "records": [
+    {
+      "id": "car",
+      "value": 0.24419887854927225,
+      "unit": "kg CO2eq per km",
+      "source_url": "https://www.epa.gov/energy/greenhouse-gas-equivalencies-calculator-calculations-and-references#miles",
+      "year": 2024,
+      "verified": true,
+      "derivation": "EPA 3.93e-4 metric tons CO2eq/mile; 1 mile = 1.609344 km (exact).",
+      "conversion_source_url": "https://www.nist.gov/pml/owm/si-units-length"
+    },
+    {
+      "id": "phone",
+      "value": 0.0124,
+      "unit": "kg CO2 per smartphone charge",
+      "source_url": "https://www.epa.gov/energy/greenhouse-gas-equivalencies-calculator-calculations-and-references#smartphones",
+      "year": 2024,
+      "verified": true,
+      "derivation": "EPA 1.24e-5 metric tons CO2 per charge; US grid reference, not lifecycle emissions."
+    }
+  ]
+}

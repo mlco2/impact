@@ -176,6 +176,7 @@ const watch = gulp.series(build, gulp.parallel(watchFiles, browserSync));
 
 // Export tasks
 exports.css = css;
+exports.html = html;
 exports.js = js;
 exports.clean = clean;
 exports.vendor = vendor;

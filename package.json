@@ -3,7 +3,10 @@
   "name": "ml-co2-impact",
   "version": "5.0.8",
   "scripts": {
-    "start": "node_modules/.bin/gulp watch"
+    "start": "node_modules/.bin/gulp watch",
+    "test": "node --test tests/comparison.test.js",
+    "comparison:data": "python scripts/build_comparison_data.py",
+    "comparison:check": "python scripts/build_comparison_data.py --check"
   },
   "keywords": [
     "css",
