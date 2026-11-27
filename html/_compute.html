@@ -202,6 +202,12 @@
             </div>
         </div>
 
+        <div id="viz-area" hidden>
+            <p id="viz-status" role="status" aria-live="polite"></p>
+            <div id="viz-announcement" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+            <div id="viz-output"></div>
+        </div>
+
         <div class="row" id="comparison-row" style="display: none;">
             <div id="comparison-card">
                 <h3 class="pad"><span id="comparison-result-co2">0</span> kg of CO<sub>2</sub>eq. is equivalent to:</h3>
@@ -270,10 +276,5 @@
 
         </div>
 
-        <div id="comparison-area" hidden>
-            <p id="comparison-loading" role="status"></p>
-            <div id="comparison-announcement" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
-            <div id="computation-comparisons"></div>
-        </div>
     </div>
 </section>

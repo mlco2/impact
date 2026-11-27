@@ -1,0 +1,28 @@
+#viz-area { margin: 2rem 0; scroll-margin-top: 90px; color: #20252b; text-align: left; }
+#viz-status, .viz-block { background: #fff; padding: 1.5rem; border-radius: 5px; box-shadow: 0 1px 10px rgba(0, 0, 0, .1); }
+.viz-block { margin-bottom: 1rem; }
+.viz-block h3 { font-size: 1.35rem; margin: 0 0 1rem; }
+.viz-insight { font-size: 1.1rem; font-weight: 600; }
+.viz-net, .viz-note { color: #545c64; font-size: .85rem; line-height: 1.5; }
+.viz-note { margin: .75rem 0; }
+.viz-equivalences, .viz-cards { display: grid; gap: 1rem; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.viz-equivalences { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.viz-equivalence, .viz-recommendation { padding: 1rem; border: 1px solid #d0d4d8; overflow-wrap: anywhere; }
+.viz-equivalence { display: flex; flex-direction: column; gap: .35rem; }
+.viz-equivalence i { font-size: 1.5rem; }
+.viz-recommendation h4 { font-size: 1rem; }
+.viz-recommendation p { font-size: .9rem; margin: .6rem 0 0; }
+.viz-block a { color: #2455a4; text-decoration: underline; }
+.viz-chart { max-width: 560px; width: 100%; margin: 0 auto; }
+.viz-chart svg { display: block; width: 100%; height: auto; }
+.viz-chart svg text { font-family: Arial, sans-serif !important; }
+.viz-block details { font-size: .85rem; margin-top: .75rem; }
+.viz-block details p { color: #545c64; margin-top: .75rem; }
+.viz-block summary { cursor: pointer; padding: .5rem 0; }
+.viz-block svg:focus-visible, .viz-block a:focus-visible, .viz-block summary:focus-visible { outline: 3px solid #2455a4; outline-offset: 3px; }
+@media (max-width: 600px) {
+  .viz-block { padding: 1rem; }
+  .viz-cards { grid-template-columns: 1fr; }
+  .viz-equivalence { padding: .6rem; }
+}
+@media (prefers-reduced-motion: reduce) { #viz-area { scroll-behavior: auto; } }

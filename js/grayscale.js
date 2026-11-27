@@ -313,6 +313,9 @@ const setDetails = (values) => {
       );
     }
   }
+  return { hardware: gpu, hours, provider, region, customIntensity: customImpact,
+    offsetPercent: offsetPercents, energyKWh: energy, grossKg: co2,
+    netKg: twoDigits(co2 - offset) };
 };
 
 const scientificNotation = (n, d) => {
@@ -381,7 +384,7 @@ const submitCompute = (_values) => {
   $("#details-banner .arrow-icon").removeClass("open");
   $("#compute .spinner-border").show();
 
-  setDetails(values);
+  const calculated = setDetails(values);
   state.current = values;
 
   state.computeTimeout = setTimeout(() => {
@@ -401,6 +404,7 @@ const submitCompute = (_values) => {
       scrollToBottomResultCard();
     }
   }, getRandomInt(500, 1500));
+  document.dispatchEvent(new CustomEvent("mlco2:calculated", { detail: calculated }));
 };
 
 const setRegions = (provider) => {
