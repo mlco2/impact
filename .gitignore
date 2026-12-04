@@ -9,3 +9,5 @@ __pycache__/
 .venv/
 .pytest_cache/
 .test-deps/
+dist/
+test-results/

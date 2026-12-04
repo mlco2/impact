@@ -1,0 +1,14 @@
+:root {
+  --paper: #ffffff;
+  --surface: #ffffff;
+  --wash: #f3f8f5;
+  --ink: #0b3b36;
+  --muted: #51665f;
+  --accent: #087f4f;
+  --rule: #d9e3dd;
+  --chart-neutral: #9aafa4;
+  --font-heading: Calibri, Carlito, 'Segoe UI', Arial, sans-serif;
+  --font-body: Calibri, Carlito, 'Segoe UI', Arial, sans-serif;
+  --font-mono: 'Cascadia Code', Consolas, 'Courier New', monospace;
+  --space: 8px;
+}

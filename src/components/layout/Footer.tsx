@@ -1,0 +1,2 @@
+import { SOURCES } from '../../data/sources';
+export function Footer() { return <footer className="site-footer"><p><strong>ML CO₂ Impact</strong></p><div><a href={SOURCES.repository} target="_blank" rel="noreferrer">Code & données ↗</a><a href="#contact">Contact</a><a href={SOURCES.paper} target="_blank" rel="noreferrer">Article scientifique ↗</a></div><small>Les estimations ne sont pas conservées après la session.</small></footer>; }

@@ -1,54 +1,32 @@
 {
-  "title": "ML CO2 Impact",
   "name": "ml-co2-impact",
-  "version": "5.0.8",
-  "scripts": {
-    "start": "node_modules/.bin/gulp watch",
-    "test": "node --test tests/calculator.test.js",
-    "viz:data": "python scripts/build_viz_data.py",
-    "viz:check": "python scripts/build_viz_data.py --check"
-  },
-  "keywords": [
-    "css",
-    "sass",
-    "html",
-    "responsive",
-    "theme",
-    "template"
-  ],
+  "version": "6.0.0",
+  "private": true,
+  "type": "module",
   "license": "MIT",
+  "scripts": {
+    "start": "vite --host 127.0.0.1",
+    "dev": "vite --host 127.0.0.1",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "test": "vitest run",
+    "test:browser": "node tests/browser-refonte.cjs",
+    "catalog:build": "python scripts/build_catalog.py",
+    "catalog:check": "python scripts/build_catalog.py --check"
+  },
   "dependencies": {
-    "@fortawesome/fontawesome-free": "5.9.0",
-    "bootstrap": "4.3.1",
-    "jquery": "3.4.1",
-    "jquery.easing": "^1.4.1",
-    "lodash.template": ">=4.5.0",
-    "popper.js": "^1.15.0"
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
   },
   "devDependencies": {
-    "@babel/core": "^7.5.4",
-    "@babel/preset-env": "^7.5.4",
-    "babel": "^6.23.0",
-    "babel-core": "^6.26.3",
-    "babel-preset-es2015": "^6.24.1",
-    "browser-sync": "^2.27.10",
-    "del": "4.1.1",
-    "gulp": "^4.0.2",
-    "gulp-autoprefixer": "6.1.0",
-    "gulp-babel": "^8.0.0",
-    "gulp-clean-css": "4.2.0",
-    "gulp-concat": "^2.6.1",
-    "gulp-header": "2.0.7",
-    "gulp-plumber": "^1.2.1",
-    "gulp-rename": "1.4.0",
-    "gulp-sass": "5.1.0",
-    "gulp-uglify": "3.0.2",
-    "lodash.template": ">=4.5.0",
-    "merge-stream": "2.0.0",
-    "sass": "^1.56.1"
-  },
-  "browserslist": [
-    "defaults and supports es6-module",
-    "maintained node versions"
-  ]
+    "@babel/core": "^8.1.5",
+    "@babel/register": "^8.1.5",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@vitejs/plugin-react": "^5.1.0",
+    "playwright": "^1.56.0",
+    "typescript": "^5.9.0",
+    "vite": "^7.2.0",
+    "vitest": "^4.0.0"
+  }
 }

@@ -2,11 +2,12 @@ language:      node_js
 git:
   depth:       3
 node_js:
-  - "node"
-install:       npm install
+  - "22"
+install:       npm ci
 script:
   - npm test
-  - gulp
+  - npm run catalog:check
+  - npm run build
 cache:
   directories:
     - node_modules
