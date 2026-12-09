@@ -43,5 +43,7 @@ export function validateCatalog(value: unknown): Catalog {
     text(e.id) && finite(e.value) && e.value > 0 && text(e.unit) && text(e.source_url) && /^https?:\/\//.test(e.source_url) &&
     finite(e.year) && typeof e.verified === 'boolean') : [];
   const excluded = Array.isArray(value.excluded) ? value.excluded.filter(e => record(e) && text(e.name) && Array.isArray(e.reasons) && e.reasons.every(text)) : [];
-  return { ...value, equivalences, excluded } as unknown as Catalog;
+  const regions = value.regions.filter(r => (r as { impact_g_per_kwh: number }).impact_g_per_kwh > 0);
+  if (!regions.length) throw new Error('Aucune région avec une intensité carbone strictement positive dans le catalogue.');
+  return { ...value, regions, equivalences, excluded } as unknown as Catalog;
 }

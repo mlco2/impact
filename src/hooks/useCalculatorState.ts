@@ -7,7 +7,7 @@ export function useCalculatorState() {
   const [catalog, setCatalog] = useState<Catalog | null>(null);
   const [loadError, setLoadError] = useState('');
   const [attempt, setAttempt] = useState(0);
-  const [values, setValues] = useState<FormValues>({ hardware: '', hours: '100', intensity: '0,432', researcher: false, provider: 'gcp', region: '' });
+  const [values, setValues] = useState<FormValues>({ hardware: '', hours: '', intensity: '', researcher: false, provider: 'gcp', region: '', country: '' });
   const [errors, setErrors] = useState<FieldErrors>({});
   const [result, setResult] = useState<Calculation | null>(null);
   const [stale, setStale] = useState(false);
@@ -20,7 +20,7 @@ export function useCalculatorState() {
       setValues(v => {
         const provider = data.regions.some(r => r.provider === v.provider) ? v.provider : data.regions[0].provider;
         return { ...v, provider,
-          hardware: data.hardware.some(h => h.id === v.hardware) ? v.hardware : (data.hardware.find(h => h.name === 'Tesla V100-SXM2-16GB') || data.hardware[0]).id,
+          hardware: data.hardware.some(h => h.id === v.hardware) ? v.hardware : '',
           region: data.regions.some(r => r.id === v.region && r.provider === provider) ? v.region : data.regions.find(r => r.provider === provider)!.id };
       });
     }).catch(error => { if (!controller.signal.aborted) setLoadError(error instanceof Error ? error.message : 'Le catalogue est indisponible.'); });
@@ -32,6 +32,10 @@ export function useCalculatorState() {
       if (key === 'provider' && catalog && value !== 'custom') {
         const regions = catalog.regions.filter(r => r.provider === value);
         if (!regions.some(r => r.id === next.region)) next.region = regions[0]?.id || '';
+      }
+      if (catalog && next.researcher && next.provider !== 'custom' && (key === 'researcher' || key === 'provider' || key === 'region')) {
+        const selectedRegion = catalog.regions.find(r => r.id === next.region && r.provider === next.provider);
+        if (selectedRegion) next.intensity = String(selectedRegion.impact_g_per_kwh / 1000).replace('.', ',');
       }
       return next;
     });

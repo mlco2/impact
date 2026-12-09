@@ -1982,23 +1982,6 @@
       "source_date": null,
       "offset_source": null,
       "offset_source_date": null
-    },
-    {
-      "provider": "seeweb",
-      "provider_name": "Seeweb",
-      "region": "fro2",
-      "calculator_region": "fro2",
-      "region_name": "Frosinone 2",
-      "impact_g_per_kwh": 0.0,
-      "offset_percent": 0.0,
-      "country": "Italy",
-      "state": "",
-      "city": "Frosinone",
-      "source": "100% carbon-free energy",
-      "id": "seeweb:fro2",
-      "source_date": null,
-      "offset_source": null,
-      "offset_source_date": null
     }
   ],
   "instances": [
@@ -2319,5 +2302,5 @@
       ]
     }
   ],
-  "version": "snapshot-ed037cbc09b6"
+  "version": "snapshot-b4c03eaab24c"
 }

@@ -1,22 +1,17 @@
 import { useEffect, useState } from 'react';
 import type { Calculation } from '../domain/emissions';
 import type { Catalog } from '../data/schemas';
-import type { ComparisonModel } from '../domain/comparisons';
+import { compare, type ComparisonModel } from '../domain/comparisons';
+
 export function useComparisons(result: Calculation | null, catalog: Catalog | null, stale: boolean) {
   const [model, setModel] = useState<ComparisonModel | null>(null);
   const [error, setError] = useState('');
-  const [loading, setLoading] = useState(false);
   const [attempt, setAttempt] = useState(0);
   useEffect(() => {
-    let cancelled = false;
-    setModel(null); setError(''); setLoading(false);
+    setModel(null); setError('');
     if (!result || !catalog || stale) return;
-    setLoading(true);
-    const timer = setTimeout(() => { cancelled = true; setLoading(false); setError('Les comparaisons prennent trop de temps. Réessayez.'); }, 30000);
-    import('../domain/comparisons').then(module => {
-      if (!cancelled) { setModel(module.compare(result, catalog)); setLoading(false); }
-    }).catch(() => { if (!cancelled) { setError('Les comparaisons sont indisponibles. Votre estimation reste utilisable.'); setLoading(false); } }).finally(() => clearTimeout(timer));
-    return () => { cancelled = true; clearTimeout(timer); };
+    try { setModel(compare(result, catalog)); }
+    catch (cause) { setError(cause instanceof Error ? cause.message : 'Les comparaisons sont indisponibles. Votre estimation reste utilisable.'); }
   }, [result, catalog, stale, attempt]);
-  return { model, error, loading, retry: () => setAttempt(n => n+1) };
+  return { model, error, loading: false, retry: () => setAttempt(n => n + 1) };
 }

@@ -17,7 +17,7 @@ def build():
                 if row["name"] not in malformed and row["type"] in ("gpu", "tpu")]
     regions = [dict(row, id=f'{row["provider"]}:{row["region"]}', source_date=None,
                     offset_source=None, offset_source_date=None)
-               for row in read("regions")["records"]]
+               for row in read("regions")["records"] if row["impact_g_per_kwh"] > 0]
     body = {"schema_version": 1, "published_on": "2026-12-04", "method_version": "exact-1.0",
             "data_status": "historical", "hardware": hardware, "regions": regions,
             "instances": read("instance_gpu_map")["records"],

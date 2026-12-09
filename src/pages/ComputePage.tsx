@@ -8,7 +8,7 @@ export function ComputePage() {
   return <div className={result ? 'compute-page has-result' : 'compute-page is-pending'}>
     <header className="compute-heading"><h1>Calculer les émissions</h1></header>
     <div className="calculator-grid"><CalculatorForm />{result && <PrimaryResults />}</div>
-    {result && <PublicationSection />}
     <Comparisons />
+    {result && <PublicationSection />}
   </div>;
 }
