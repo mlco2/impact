@@ -1,3 +1,4 @@
+import { useLanguage } from '../../i18n/LanguageContext';
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 
 export interface SelectOption { value: string; label: string; searchText?: string; detail?: string }
@@ -7,6 +8,7 @@ export function SearchableSelect({ id, value, options, onChange, placeholder, in
   id: string; value: string; options: SelectOption[]; onChange: (value: string) => void;
   placeholder: string; invalid?: boolean; describedBy?: string;
 }) {
+  const { t } = useLanguage();
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState('');
   const [active, setActive] = useState(0);
@@ -36,12 +38,12 @@ export function SearchableSelect({ id, value, options, onChange, placeholder, in
   return <div className="searchable-select">
     <div className="searchable-select-control">
       <input ref={input} id={id} role="combobox" type="text" autoComplete="off" spellCheck={false}
-        value={open ? query : selected?.label || ''} placeholder={open ? 'Rechercher…' : placeholder}
+        value={open ? query : selected?.label || ''} placeholder={open ? t("Rechercher…") : placeholder}
         aria-expanded={open} aria-controls={`${id}-options`} aria-autocomplete="list" aria-activedescendant={activeId}
         aria-invalid={!!invalid} aria-describedby={describedBy}
         onFocus={() => { setOpen(true); setActive(0); }} onClick={() => { if (!open) { setOpen(true); setQuery(''); setActive(0); } }} onBlur={close}
         onChange={event => { setQuery(event.target.value); setActive(0); setOpen(true); }} onKeyDown={keyDown} />
-      <button type="button" className="select-toggle" tabIndex={-1} aria-label={open ? 'Fermer les options' : 'Ouvrir les options'} aria-controls={`${id}-options`} aria-expanded={open}
+      <button type="button" className="select-toggle" tabIndex={-1} aria-label={open ? t("Fermer les options") : t("Ouvrir les options")} aria-controls={`${id}-options`} aria-expanded={open}
         onMouseDown={event => event.preventDefault()} onClick={() => { input.current?.focus(); if (open) close(); else { setOpen(true); setActive(0); } }}><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4" /></svg></button>
     </div>
     <ul ref={list} id={`${id}-options`} role="listbox" aria-labelledby={id} hidden={!open} className="select-options">
@@ -49,8 +51,8 @@ export function SearchableSelect({ id, value, options, onChange, placeholder, in
         className={index === activeIndex ? 'is-active' : ''} onMouseDown={event => event.preventDefault()} onClick={() => choose(option)} onMouseMove={() => setActive(index)}>
         <span>{option.label}</span>{option.detail && <small>{option.detail}</small>}{option.value === value && <span className="option-check" aria-hidden="true">✓</span>}
       </li>)}
-      {!filtered.length && <li className="select-empty" role="presentation">Aucun résultat pour « {query} ».</li>}
+      {!filtered.length && <li className="select-empty" role="presentation">{t("Aucun résultat pour «") + " "}{query} ».</li>}
     </ul>
-    <span className="sr-only" role="status" aria-live="polite">{open ? `${filtered.length} résultat${filtered.length > 1 ? 's' : ''}` : ''}</span>
+    <span className="sr-only" role="status" aria-live="polite">{open ? ("" + (filtered.length) + t(" résultat") + (filtered.length > 1 ? 's' : '') + "") : ''}</span>
   </div>;
 }

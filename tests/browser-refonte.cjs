@@ -30,7 +30,7 @@ const mime={'.html':'text/html','.js':'text/javascript','.css':'text/css','.json
   let browser;
   try{
     browser=await chromium.launch({executablePath:process.env.CHROME_PATH||'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:true});
-    const context=await browser.newContext({viewport:{width:1440,height:1000},permissions:['clipboard-read','clipboard-write']});
+    const context=await browser.newContext({viewport:{width:1440,height:1000},hasTouch:true,permissions:['clipboard-read','clipboard-write']});
     const page=await context.newPage(), errors=[],requests=[];
     page.on('pageerror',e=>errors.push(e.message));page.on('request',r=>requests.push(r.url()));
     const base=`http://127.0.0.1:${server.address().port}/impact/`;
@@ -40,7 +40,7 @@ const mime={'.html':'text/html','.js':'text/javascript','.css':'text/css','.json
     assert.equal(await page.locator('#hours').inputValue(),'');
     assert.equal(await page.locator('#hours').getAttribute('type'),'number');
     assert.equal(await page.locator('#hours').getAttribute('step'),'0.5');
-    assert.equal(await page.locator('label[for=hours]').textContent(),'Durée cumulée');
+    assert.equal(await page.locator('label[for=hours]').textContent(),"Durée d'utilisation");
     assert.equal(await page.locator('.duration-input #hours-unit').textContent(),'heures');
     await page.locator('#hours').focus();
     await page.keyboard.type('abc-+e');
@@ -50,6 +50,24 @@ const mime={'.html':'text/html','.js':'text/javascript','.css':'text/css','.json
     await page.locator('#hours').fill('');
     assert.equal(await page.locator('html').getAttribute('lang'),'fr');
     assert.ok(await page.getByRole('button',{name:'Calculer les émissions'}).isVisible());
+    assert.equal(await page.locator('.calculate-button span, .brand-symbol').count(),0);
+    assert.equal(await page.locator('.wordmark').textContent(),'ML CO₂ Impact');
+    assert.ok((await page.locator('.compute-intro').textContent()).startsWith('Tout matériel informatique, en particulier un processeur graphique'));
+    assert.equal(await page.getByRole('button',{name:'Français',exact:true}).getAttribute('aria-pressed'),'true');
+    for (const id of ['hardware','hours','country']) {
+      const help = page.locator(`#${id}-tooltip`);
+      const trigger = help.locator('..').getByRole('button');
+      assert.equal(await help.evaluate(el => getComputedStyle(el).visibility),'hidden');
+      await trigger.hover();
+      assert.equal(await help.evaluate(el => getComputedStyle(el).visibility),'visible');
+      await trigger.focus();
+      await page.keyboard.press('Escape');
+      assert.equal(await help.evaluate(el => getComputedStyle(el).visibility),'hidden');
+      await page.locator('h1').hover();
+      await trigger.focus();
+      assert.equal(await help.evaluate(el => getComputedStyle(el).visibility),'visible');
+      await page.keyboard.press('Tab');
+    }
     assert.ok((await page.locator('.calculator-grid').boundingBox()).y<350);
     assert.equal(await page.locator('[data-testid=gross-result]').count(),0);
     assert.equal(await page.locator('.result-panel').count(),0);
@@ -96,6 +114,41 @@ const mime={'.html':'text/html','.js':'text/javascript','.css':'text/css','.json
     assert.ok((await page.locator('.region-section').textContent()).includes('Minimum en Europe'));
     assert.ok((await page.locator('.region-section').textContent()).includes('Europe occidentale'));
     assert.ok((await page.locator('.region-section').textContent()).includes('Minimum mondial'));
+    assert.ok((await page.locator('.result-panel > .section-description').textContent()).startsWith("Derrière chaque entraînement de modèle, il y a de l'électricité"));
+    assert.ok((await page.locator('.region-section > .section-description').first().textContent()).startsWith('Le lieu où tournent vos calculs'));
+    assert.equal(await page.locator('.region-section > .section-description strong').textContent(),'Comment changer de région ?');
+    assert.equal(await page.locator('.mix-explanation').count(),0);
+    assert.equal(await page.getByText('Grammes convertis en kilogrammes',{exact:false}).count(),0);
+    assert.ok((await page.locator('.impact-scenario').textContent()).includes('100,0 heures'));
+    assert.ok((await page.locator('#hardware-reference').textContent()).includes('250 watts · puissance de référence du constructeur · 16 gigaoctets'));
+    const grossFrench = await page.locator('[data-testid=gross-result]').textContent();
+    await page.getByRole('button',{name:'English',exact:true}).click();
+    assert.equal(await page.locator('html').getAttribute('lang'),'en');
+    assert.equal(await page.title(),'ML CO₂');
+    assert.deepEqual(await page.locator('.navigation a').allTextContents(),['Calculate','Methodology','Take action','About']);
+    assert.ok(await page.getByRole('button',{name:'Calculate emissions',exact:true}).isVisible());
+    assert.equal(await page.locator('#hours').inputValue(),'100');
+    assert.equal(await page.locator('#country').inputValue(),'🇫🇷 France');
+    assert.equal(await page.locator('.is-stale').count(),0,'language changes preserve calculated results');
+    assert.equal(await page.locator('[data-testid=energy-result]').textContent(),'25.00 kWh');
+    assert.equal(await page.locator('[data-testid=gross-result]').textContent(),new Intl.NumberFormat('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2}).format(25*france.gwp));
+    assert.ok((await page.locator('.region-section').textContent()).includes('Western Europe'));
+    assert.ok((await page.locator('.region-section').textContent()).includes('Global minimum'));
+    assert.ok((await page.locator('#hardware-tooltip').textContent()).startsWith('Hardware refers to the processor'));
+    await page.locator('#country').fill('Germany');
+    assert.ok(await page.locator('#country-options').getByRole('option').filter({hasText:'🇩🇪 Germany'}).count());
+    await page.keyboard.press('Escape');
+    await page.locator('a[href="#publish"]').first().click();
+    assert.ok((await page.locator('.latex-block pre').textContent()).includes('Emissions associated with the experiments'));
+    for (const [route, heading] of [['methodology','Methodology'],['act','Take action'],['about','About']]) {
+      await page.locator(`.navigation a[href="#${route}"]`).click();
+      assert.equal(await page.locator('h1').textContent(),heading);
+      if(route === 'methodology') assert.equal(await page.locator('.concepts-list summary').first().textContent(),'Power and energy: W and kWh');
+      if(route === 'act') assert.equal(await page.locator('.action-list h2').first().textContent(),'Avoid unnecessary computations');
+    }
+    await page.locator('.navigation a[href="#compute"]').click();
+    await page.getByRole('button',{name:'Français',exact:true}).click();
+    assert.equal(await page.locator('[data-testid=gross-result]').textContent(),grossFrench);
     await page.locator('.region-section').getByRole('button',{name:'Afficher les données en tableau'}).click();
     assert.equal(await page.locator('.region-section tbody tr').count(),4);
     await page.locator('.region-section').getByRole('button',{name:'Afficher le graphique',exact:true}).click();
@@ -134,7 +187,7 @@ const mime={'.html':'text/html','.js':'text/javascript','.css':'text/css','.json
     await page.locator('.region-section').waitFor();
     assert.ok((await page.locator('.region-section').boundingBox()).y>=(await page.locator('.hardware-section').boundingBox()).y+(await page.locator('.hardware-section').boundingBox()).height-1,'region chart appears below equipment chart');
     assert.equal(await page.locator('.region-section svg > g > rect').count(),2);
-    assert.ok((await page.locator('.mix-explanation').textContent()).includes('mix énergétique'));
+    assert.equal(await page.locator('.mix-explanation').count(),0);
     assert.ok(!/offset|compensation/i.test(await page.locator('.result-panel').textContent()+await page.locator('.comparison-area').textContent()));
     await page.screenshot({path:path.join(OUT,'desktop-region.png'),fullPage:true});
     assert.equal(await page.locator('.offset-note').count(),0,'undocumented percentages stay unknown');
@@ -164,6 +217,18 @@ const mime={'.html':'text/html','.js':'text/javascript','.css':'text/css','.json
     await page.getByRole('button',{name:'Calculer les émissions'}).click();
     await page.getByRole('heading',{name:'Comparer par unité de calcul'}).waitFor();
     await page.locator('.hardware-section svg').waitFor();
+    assert.ok((await page.locator('.hardware-section > .section-description').first().textContent()).includes("une quantité fixe de calcul d'environ 3 600 000 milliards d'opérations"));
+    assert.ok((await page.locator('.hardware-section svg').textContent()).includes('heure par TFLOP-heure'));
+    assert.ok(!/TFLOP-h\b|\bFP(?:16|32)\b|\d[,.]\d+ h\b/.test(await page.locator('.hardware-section').textContent()));
+    await page.setViewportSize({width:360,height:800});
+    for (const section of ['.result-panel','.hardware-section','.region-section']) {
+      const box=await page.locator(section).boundingBox();
+      assert.ok(box.x>=0 && box.x+box.width<=360,`${section} fits on mobile`);
+      await page.locator(section).scrollIntoViewIfNeeded();
+    }
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=360));
+    await page.screenshot({path:path.join(OUT,'mobile-three-sections.png'),fullPage:true});
+    await page.setViewportSize({width:1440,height:1000});
     assert.ok((await page.locator('.hardware-section svg').textContent()).includes('AGX Xavier'));
     assert.ok((await page.locator('.hardware-section svg').textContent()).includes('Votre choix'));
     await page.locator('.hardware-section').getByRole('button',{name:'Afficher les données en tableau'}).click();
@@ -178,13 +243,15 @@ const mime={'.html':'text/html','.js':'text/javascript','.css':'text/css','.json
     await choose(page,'hardware','A100 PCIe 40/80GB');
     await page.getByRole('button',{name:'Calculer les émissions'}).click();
     await page.getByRole('heading',{name:'Quel équipement consommerait moins ?'}).waitFor();
-    assert.ok((await page.locator('.hardware-section .metadata').textContent()).includes('FP16'));
+    assert.equal(await page.locator('.hardware-section > .metadata').count(),0);
     await page.getByRole('button',{name:'Afficher les données en tableau'}).first().click();
     assert.ok(await page.locator('.visualization table').count());
     assert.ok(await page.locator('.hardware-section tbody tr').count()<=10);
     await page.getByRole('button',{name:'Afficher le graphique',exact:true}).first().click();
     assert.ok(await page.locator('.chart').count());
     await page.locator('#hardware').focus();await page.keyboard.press('Tab');
+    assert.equal(await page.evaluate(()=>document.activeElement.getAttribute('aria-describedby')),'hours-tooltip');
+    await page.keyboard.press('Tab');
     assert.equal(await page.evaluate(()=>document.activeElement.id),'hours');
     await page.getByRole('switch',{name:'Mode chercheur'}).check();
     await page.getByRole('switch',{name:'Mode chercheur'}).focus();await page.keyboard.press('Space');
@@ -202,6 +269,14 @@ const mime={'.html':'text/html','.js':'text/javascript','.css':'text/css','.json
     await page.evaluate(()=>window.scrollTo(0,500));
     assert.ok((await page.locator('.site-header').boundingBox()).y<0,'mobile header scrolls away');
     await page.evaluate(()=>{document.activeElement.blur();window.scrollTo(0,0);});
+    assert.ok(await page.getByRole('button',{name:'English',exact:true}).isVisible(),'language control remains visible on mobile');
+    await page.getByRole('button',{name:'English',exact:true}).click();
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=360),'English mobile layout fits');
+    await page.locator('.help-trigger').first().tap();
+    assert.equal(await page.locator('#hardware-tooltip').evaluate(el=>getComputedStyle(el).visibility),'visible');
+    const helpBox = await page.locator('#hardware-tooltip').boundingBox();
+    assert.ok(helpBox.x >= 0 && helpBox.x + helpBox.width <= 360,'mobile tooltip fits the viewport');
+    await page.getByRole('button',{name:'Français',exact:true}).click();
     await page.screenshot({path:path.join(OUT,'mobile-result.png'),fullPage:true});
     await page.getByRole('switch',{name:'Mode chercheur'}).uncheck();
     await page.locator('#country').fill('etats');

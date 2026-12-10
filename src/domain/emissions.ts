@@ -45,7 +45,7 @@ export function calculate(values: FormValues, catalog: Catalog): Calculation {
     offsetPercent, offset, net: offset === null ? null : gross - offset,
     dataVersion: country ? `${catalog.version} / ${COUNTRY_DATA_VERSION}` : catalog.version, methodVersion: catalog.method_version, publishedOn: catalog.published_on };
 }
-export function formatNumber(value: number, digits = 2): string {
-  return new Intl.NumberFormat('fr-FR', { minimumFractionDigits: digits, maximumFractionDigits: digits }).format(value);
+export function formatNumber(value: number, digits = 2, locale = 'fr-FR'): string {
+  return new Intl.NumberFormat(locale, { minimumFractionDigits: digits, maximumFractionDigits: digits }).format(value);
 }
-export function formatQuantity(value: number): string { return value > 0 && value < .01 ? '< 0,01' : formatNumber(value); }
+export function formatQuantity(value: number, locale = 'fr-FR'): string { return value > 0 && value < .01 ? `< ${formatNumber(.01, 2, locale)}` : formatNumber(value, 2, locale); }
