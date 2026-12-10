@@ -38,8 +38,10 @@ details[open] summary { margin-bottom: 16px; }
 .menu-toggle { display: none; }
 .eyebrow { font: 13px/1.5 var(--font-body); letter-spacing: 0; color: var(--muted); }
 .compute-heading { padding: 35px 0 28px; }
-.compute-intro { max-width: 800px; margin: 18px 0 0; font-size: 17px; line-height: 1.65; color: var(--muted); text-align: left; }
+.compute-intro { max-width: 800px; margin: 18px auto 0; font-size: 17px; line-height: 1.65; color: var(--muted); text-align: inherit; }
 .is-pending .compute-heading { text-align: center; }
+.has-result .compute-heading { text-align: left; }
+.has-result .compute-intro { margin-left: 0; }
 .calculator-grid { display: grid; grid-template-columns: minmax(0,1fr); max-width: 600px; margin: 0 auto; border: 1px solid var(--rule); border-radius: 8px; }
 .is-pending .calculator-grid { grid-template-columns: minmax(0,1fr); max-width: 600px; margin: 0 auto; }
 .has-result .calculator-grid { max-width: none; border: 0; }
